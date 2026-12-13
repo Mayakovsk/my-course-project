@@ -45,6 +45,13 @@ def translate_to_pascal(code):
     code = code.replace(",", ";")
     code = code.replace("х", "x")  # русское х на английское x
 
+    code = translate_loops(code)
+    return code
+    
+def translate_loops(code):
+    """Перевод конструкций циклов: пока <условие> делать ... конец."""
+    code = code.replace("пока", "while")
+    code = code.replace("делать", "do")
     return code
 
 input_code = """
@@ -66,3 +73,4 @@ result = translate_to_pascal(input_code)
 
 print("--- Результат ---")
 print(result)
+
