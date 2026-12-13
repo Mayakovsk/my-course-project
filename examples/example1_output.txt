@@ -1,0 +1,12 @@
+program W;
+var x: real;
+i: integer;
+read i;x;
+case i of
+ 0: x=0;
+ 1: x=sin(x);
+ 2: x=cos(x);
+ 3: x=x*x 
+x=x/2;
+write x;
+end.
