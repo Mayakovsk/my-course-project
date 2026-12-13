@@ -13,15 +13,20 @@ def validate_input(code):
     if "вывод" not in code:
         raise ValueError("Ошибка: отсутствует команда вывода")
     
-    # Простая проверка конструкции условий
+    # Проверка конструкции условий
     if "если" in code:
         if "равен" not in code:
             raise ValueError("Ошибка: некорректная конструкция условия")
-        # Проверяем наличие скобок
         if "[" not in code or "]" not in code:
             raise ValueError("Ошибка: условия должны быть внутри квадратных скобок")
-        # Можно добавить дополнительные проверки по синтаксису условий
-        # Пока этого достаточно
+        # Проверяем, что количество веток "то" соответствует количеству значений
+        start = code.find("[")
+        end = code.find("]")
+        if start == -1 or end == -1 or end < start:
+            raise ValueError("Ошибка: некорректные границы условия")
+        branch_count = code[start:end].count(" то")
+        if branch_count == 0:
+            raise ValueError("Ошибка: условие не содержит веток")
     
 def translate_to_pascal(code):
     # Проверка ошибок
