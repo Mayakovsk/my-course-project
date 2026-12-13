@@ -1,3 +1,5 @@
+from rules import TRANSLATION_RULES
+
 def validate_input(code):
     # Проверка наличия основных компонентов
     if "программа" not in code or "конец." not in code:
@@ -35,20 +37,9 @@ def translate_to_pascal(code):
     except ValueError as e:
         return str(e)
     
-    # Перевод основных конструкций
-    code = code.replace("программа. W;", "program W;")
-    code = code.replace("переменные", "var")
-    code = code.replace("вещественные", "real")
-    code = code.replace("целые", "integer")
-    code = code.replace("ввод", "read")
-    code = code.replace("вывод", "write")
-    code = code.replace("конец.", "end.")
-    code = code.replace("если i равен [", "case i of")
-    code = code.replace(" то", ":")
-    # Не удаляем скобки, оставляем их для структуры
-    # Заменяем запятые внутри условий на точки с запятой
-    code = code.replace(",", ";")
-    code = code.replace("х", "x")  # русское х на английское x
+    # Перевод основных конструкций по правилам из rules.py
+    for old, new in TRANSLATION_RULES:
+        code = code.replace(old, new)
 
     code = translate_loops(code)
     return code
