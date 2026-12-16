@@ -34,6 +34,7 @@ def validate_input(code):
             raise ValueError("Ошибка: условие не содержит веток")
     
 def translate_to_pascal(code):
+    code = preprocess(code)
     # Проверка ошибок
     try:
         validate_input(code)
@@ -59,6 +60,22 @@ def translate_loops(code):
 def translate_condition(condition):
     """Перевод простого условия: 'равен' → '='."""
     return condition.replace("равен", "=")
+    
+def remove_comments(code):
+    """Удаляет комментарии из кода (начинающиеся с //)."""
+    lines = []
+    for line in code.splitlines():
+        if "//" in line:
+            line = line[:line.index("//")]
+        lines.append(line)
+    return "\n".join(lines)
+
+
+def preprocess(code):
+    """Предобработка входного кода: удаление комментариев и лишних пробелов."""
+    code = remove_comments(code)
+    code = code.strip()
+    return code
 
 input_code = """
 программа. W;
