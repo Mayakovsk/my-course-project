@@ -1,6 +1,8 @@
 from rules import TRANSLATION_RULES
 
 def validate_input(code):
+    if not code or not code.strip():
+        raise ValueError("Ошибка: пустой входной код")
     # Проверка наличия основных компонентов
     if "программа" not in code or "конец." not in code:
         raise ValueError("Ошибка: отсутствует начало или конец программы")
