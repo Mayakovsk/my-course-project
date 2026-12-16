@@ -1,4 +1,5 @@
 from rules import TRANSLATION_RULES
+import re
 
 def validate_input(code):
     if not code or not code.strip():
@@ -38,6 +39,9 @@ def translate_to_pascal(code):
         validate_input(code)
     except ValueError as e:
         return str(e)
+    
+    # Универсальная замена "если <переменная> равен [" на "case <переменная> of"
+    code = re.sub(r"если\s+(\w+)\s+равен\s+\[", r"case \1 of", code)
     
     # Перевод основных конструкций по правилам из rules.py
     for old, new in TRANSLATION_RULES:
