@@ -55,6 +55,10 @@ def translate_loops(code):
     code = code.replace("пока", "while")
     code = code.replace("делать", "do")
     return code
+    
+def translate_condition(condition):
+    """Перевод простого условия: 'равен' → '='."""
+    return condition.replace("равен", "=")
 
 input_code = """
 программа. W;
