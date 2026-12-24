@@ -1,42 +1,7 @@
 from rules import TRANSLATION_RULES
 import re
+from validator import validate_input
 
-def validate_input(code):
-    if not code or not code.strip():
-        raise ValueError("Ошибка: пустой входной код")
-    # Проверка наличия основных компонентов
-    if "программа" not in code or "конец." not in code:
-        raise ValueError("Ошибка: отсутствует начало или конец программы")
-        
-    # Проверка, что "конец." находится в конце кода
-    if not code.strip().endswith("конец."):
-        raise ValueError("Ошибка: 'конец.' должен быть в конце программы")
-    
-    # Проверка наличия переменных
-    if "переменные" not in code:
-        raise ValueError("Ошибка: отсутствует объявление переменных")
-    
-    # Проверка наличия ввода и вывода
-    if "ввод" not in code:
-        raise ValueError("Ошибка: отсутствует команда ввода")
-    if "вывод" not in code:
-        raise ValueError("Ошибка: отсутствует команда вывода")
-    
-    # Проверка конструкции условий
-    if "если" in code:
-        if "равен" not in code:
-            raise ValueError("Ошибка: некорректная конструкция условия")
-        if "[" not in code or "]" not in code:
-            raise ValueError("Ошибка: условия должны быть внутри квадратных скобок")
-        # Проверяем, что количество веток "то" соответствует количеству значений
-        start = code.find("[")
-        end = code.find("]")
-        if start == -1 or end == -1 or end < start:
-            raise ValueError("Ошибка: некорректные границы условия")
-        branch_count = code[start:end].count(" то")
-        if branch_count == 0:
-            raise ValueError("Ошибка: условие не содержит веток")
-    
 def translate_to_pascal(code):
     code = preprocess(code)
     # Проверка ошибок
