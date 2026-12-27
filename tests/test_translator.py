@@ -21,7 +21,7 @@ class TestTranslator(unittest.TestCase):
             "вывод x;\n"
             "конец."
         )
-        validate_input(code)  # не должно бросать исключение
+        validate_input(code)
 
     def test_empty_code(self):
         """Пустой код вызывает ValueError."""
@@ -55,6 +55,69 @@ class TestTranslator(unittest.TestCase):
         self.assertIn("read x;", result)
         self.assertIn("write x;", result)
         self.assertIn("end.", result)
+
+    def test_condition_without_branches(self):
+        """Условие без веток 'то' вызывает ValueError."""
+        code = (
+            "программа. W;\n"
+            "переменные x: целые;\n"
+            "ввод x;\n"
+            "если x равен [ ]\n"
+            "вывод x;\n"
+            "конец."
+        )
+        with self.assertRaises(ValueError):
+            validate_input(code)
+
+    def test_condition_without_brackets(self):
+        """Условие без квадратных скобок вызывает ValueError."""
+        code = (
+            "программа. W;\n"
+            "переменные x: целые;\n"
+            "ввод x;\n"
+            "если x равен 0 то x=0\n"
+            "вывод x;\n"
+            "конец."
+        )
+        with self.assertRaises(ValueError):
+            validate_input(code)
+
+    def test_condition_without_raven(self):
+        """Условие без слова 'равен' вызывает ValueError."""
+        code = (
+            "программа. W;\n"
+            "переменные x: целые;\n"
+            "ввод x;\n"
+            "если x [ 0 то x=0 ]\n"
+            "вывод x;\n"
+            "конец."
+        )
+        with self.assertRaises(ValueError):
+            validate_input(code)
+
+    def test_end_not_at_end(self):
+        """Если 'конец.' не в конце кода — ValueError."""
+        code = (
+            "программа. W;\n"
+            "конец.\n"
+            "переменные x: целые;\n"
+            "ввод x;\n"
+            "вывод x;"
+        )
+        with self.assertRaises(ValueError):
+            validate_input(code)
+
+    def test_variables_after_input(self):
+        """Если переменные объявлены после ввода — ValueError."""
+        code = (
+            "программа. W;\n"
+            "ввод x;\n"
+            "переменные x: целые;\n"
+            "вывод x;\n"
+            "конец."
+        )
+        with self.assertRaises(ValueError):
+            validate_input(code)
 
 
 if __name__ == "__main__":
