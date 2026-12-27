@@ -13,3 +13,18 @@
 ## Запуск
 ```bash
 python translator.py
+
+## Примеры
+
+В папке `examples/` находятся примеры входного кода и ожидаемого вывода:
+
+- `example1.txt` — базовый пример с условием `если … равен […]`
+- `example2.txt` — пример с циклом `пока … делать`
+- `example2_output.txt` — ожидаемый вывод для `example2.txt`
+- `example3.txt` — пример с ошибкой (отсутствует команда `вывод`)
+- `example3_error.txt` — ожидаемое сообщение об ошибке для `example3.txt`
+
+### Запуск
+
+```bash
+python translator.py
