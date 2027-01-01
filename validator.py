@@ -16,6 +16,25 @@ def validate_input(code):
     # Проверка наличия переменных
     if "переменные" not in code:
         raise ValueError("Ошибка: 'конец.' должен быть последней строкой программы.")
+        
+        # Проверка, что переменные не дублируются в объявлении
+    var_line = ""
+    for line in code.splitlines():
+        if "переменные" in line:
+            var_line = line
+            break
+    if var_line:
+        # Извлекаем часть после "переменные"
+        decl = var_line.split("переменные", 1)[1]
+        # Убираем типы (всё после ":")
+        if ":" in decl:
+            names_part = decl.split(":")[0]
+        else:
+            names_part = decl
+        # Разбиваем по запятым и убираем пробелы
+        names = [n.strip() for n in names_part.replace(";", ",").split(",") if n.strip()]
+        if len(names) != len(set(names)):
+            raise ValueError("Ошибка: обнаружены дублирующиеся переменные в объявлении.")
 
     # Проверка, что переменные объявлены до использования
     var_pos = code.find("переменные")
