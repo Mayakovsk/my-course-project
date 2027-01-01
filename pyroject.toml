@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pseudocode-translator"
+version = "0.1.0"
+description = "Транслятор учебного псевдокода в Pascal"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Mariya"},
+]
+requires-python = ">=3.10"
+
+[tool.setuptools]
+py-modules = ["translator", "validator", "rules"]*
+
