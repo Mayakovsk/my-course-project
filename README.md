@@ -43,3 +43,26 @@ python -m unittest discover -s tests -p "test_*.py" -v
 Тесты покрывают:
 - валидацию входного кода (пустой код, отсутствие обязательных блоков, некорректные условия);
 - перевод простого примера в ожидаемый Pascal-код.
+
+## Структура проекта
+my-course-project/
+├── translator.py # основной модуль трансляции
+├── validator.py # валидация входного кода
+├── rules.py # правила перевода
+├── tests/
+│ ├── init.py
+│ └── test_translator.py # тесты
+├── examples/
+│ ├── example1.txt
+│ ├── example2.txt
+│ ├── example2_output.txt
+│ ├── example3.txt
+│ └── example3_error.txt
+├── run_tests.sh # скрипт запуска тестов
+├── pyproject.toml # конфигурация проекта
+├── .editorconfig # настройки редактора
+├── .gitignore # игнорируемые файлы
+├── LICENSE # лицензия MIT
+├── CHANGELOG.md # история изменений
+├── CONTRIBUTING.md # руководство для контрибьюторов
+└── README.md # этот файл
