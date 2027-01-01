@@ -81,14 +81,14 @@ class TestTranslator(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             validate_input(code)
-
+            
     def test_condition_without_raven(self):
         """Условие без слова 'равен' вызывает ValueError."""
         code = (
             "программа. W;\n"
             "переменные x: целые;\n"
             "ввод x;\n"
-            "если x [ 0 то x=0 ]\n"
+            "если x [ 0 ]\n"
             "вывод x;\n"
             "конец."
         )
@@ -118,7 +118,19 @@ class TestTranslator(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             validate_input(code)
-
+            
+    def test_translate_if(self):
+        """Конструкция 'если ... то ...' переводится в 'if ... then ...'."""
+        code = (
+            "программа. W;\n"
+            "переменные x: целые;\n"
+            "ввод x;\n"
+            "если x больше 0 то x = 1;\n"
+            "вывод x;\n"
+            "конец."
+        )
+        result = translate_to_pascal(code)
+        self.assertIn("if", result)
 
 if __name__ == "__main__":
     unittest.main()

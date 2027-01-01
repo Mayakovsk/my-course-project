@@ -48,16 +48,16 @@ def validate_input(code):
     if "вывод" not in code:
         raise ValueError("Ошибка: отсутствует команда 'вывод'. Добавьте вывод результата.")
 
-    # Проверка конструкции условий
     if "если" in code:
-        if "равен" not in code:
-            raise ValueError("Ошибка: в условии отсутствует слово 'равен'. Используйте 'если <переменная> равен [...]'.")
-        if "[" not in code or "]" not in code:
-            raise ValueError("Ошибка: условие должно быть заключено в квадратные скобки [ ... ].")
-        start = code.find("[")
-        end = code.find("]")
-        if start == -1 or end == -1 or end < start:
-            raise ValueError("Ошибка: некорректные границы условия — проверьте парность скобок [ и ].")
-        branch_count = code[start:end].count(" то")
-        if branch_count == 0:
-            raise ValueError("Ошибка: условие не содержит веток 'то'. Добавьте хотя бы одну ветку.")
+        if "равен" not in code and " то" not in code:
+            raise ValueError("Ошибка: в условии отсутствует слово 'равен' или 'то'. ...")
+        if "равен" in code:
+            if "[" not in code or "]" not in code:
+                raise ValueError("Ошибка: условие должно быть заключено в квадратные скобки [ ... ].")
+            start = code.find("[")
+            end = code.find("]")
+            if start == -1 or end == -1 or end < start:
+                raise ValueError("Ошибка: некорректные границы условия — проверьте парность скобок [ и ].")
+            branch_count = code[start:end].count(" то")
+            if branch_count == 0:
+                raise ValueError("Ошибка: условие не содержит веток 'то'. Добавьте хотя бы одну ветку.")
