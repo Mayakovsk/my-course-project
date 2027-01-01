@@ -30,7 +30,8 @@ def translate_to_pascal(code):
     # Перевод основных конструкций по правилам из rules.py
     for old, new in TRANSLATION_RULES:
         code = code.replace(old, new)
-
+        
+    code = translate_if(code)
     code = translate_loops(code)
     logger.info("Трансляция завершена")
     return code
@@ -42,6 +43,11 @@ def translate_loops(code):
     code = code.replace("делать", "do")
     return code
 
+def translate_if(code):
+    """Перевод конструкции 'если <условие> то ...' в 'if <условие> then ...'."""
+    code = code.replace("если", "if")
+    code = code.replace(" то", " then")
+    return code
 
 def remove_comments(code):
     """Удаляет комментарии из кода (начинающиеся с //)."""
