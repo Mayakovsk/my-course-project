@@ -34,6 +34,7 @@ def translate_to_pascal(code):
     code = translate_if(code)
     code = translate_for(code)
     code = translate_loops(code)
+    code = format_output(code)
     logger.info("Трансляция завершена")
     return code
 
@@ -57,6 +58,17 @@ def translate_for(code):
     code = code.replace(" до ", " to ")
     code = code.replace(" делать", " do")
     return code
+    
+def format_output(code):
+    """Форматирование Pascal-кода: отступы и пустые строки."""
+    lines = code.splitlines()
+    result = []
+    for line in lines:
+        stripped = line.strip()
+        if not stripped:
+            continue
+        result.append(stripped)
+    return "\n".join(result)
 
 def remove_comments(code):
     """Удаляет комментарии из кода (начинающиеся с //)."""
