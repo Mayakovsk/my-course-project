@@ -1,35 +1,48 @@
-from rules import TRANSLATION_RULES
+"""Транслятор учебного псевдокода в Pascal."""
+
+import logging
 import re
+
+from rules import TRANSLATION_RULES
 from validator import validate_input
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(message)s",
+)
+logger = logging.getLogger(__name__)
+
 
 def translate_to_pascal(code):
     code = preprocess(code)
+    logger.info("Начало трансляции")
+
     # Проверка ошибок
     try:
         validate_input(code)
     except ValueError as e:
+        logger.error("Ошибка валидации: %s", e)
         return str(e)
-    
+
     # Универсальная замена "если <переменная> равен [" на "case <переменная> of"
     code = re.sub(r"если\s+(\w+)\s+равен\s+\[", r"case \1 of", code)
-    
+
     # Перевод основных конструкций по правилам из rules.py
     for old, new in TRANSLATION_RULES:
         code = code.replace(old, new)
 
     code = translate_loops(code)
+    logger.info("Трансляция завершена")
     return code
-    
+
+
 def translate_loops(code):
     """Перевод конструкций циклов: пока <условие> делать ... конец."""
     code = code.replace("пока", "while")
     code = code.replace("делать", "do")
     return code
-    
-def translate_condition(condition):
-    """Перевод простого условия: 'равен' → '='."""
-    return condition.replace("равен", "=")
-    
+
+
 def remove_comments(code):
     """Удаляет комментарии из кода (начинающиеся с //)."""
     lines = []
@@ -45,6 +58,7 @@ def preprocess(code):
     code = remove_comments(code)
     code = code.strip()
     return code
+
 
 input_code = """
 программа. W;
