@@ -32,6 +32,7 @@ def translate_to_pascal(code):
         code = code.replace(old, new)
         
     code = translate_if(code)
+    code = translate_for(code)
     code = translate_loops(code)
     logger.info("Трансляция завершена")
     return code
@@ -47,6 +48,14 @@ def translate_if(code):
     """Перевод конструкции 'если <условие> то ...' в 'if <условие> then ...'."""
     code = code.replace("если", "if")
     code = code.replace(" то", " then")
+    return code
+    
+def translate_for(code):
+    """Перевод конструкции 'для <переменная> от <начало> до <конец> делать ...' в 'for ... do ...'."""
+    code = code.replace("для", "for")
+    code = code.replace(" от ", " := ")
+    code = code.replace(" до ", " to ")
+    code = code.replace(" делать", " do")
     return code
 
 def remove_comments(code):
